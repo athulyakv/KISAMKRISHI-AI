@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: kisan
+      POSTGRES_USER: kisan
+      POSTGRES_PASSWORD: kisan
+    ports:
+      - "5432:5432"
+    volumes:
+      - kisan_pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://kisan:kisan@postgres:5432/kisan
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: CHANGE_ME_DEV_ONLY
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  kisan_pg:
+

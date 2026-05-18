@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+
+# Data & models
+dataset/
+dataset_cleaned/
+model_output/
+scratch/
+
+# Logs
+*.log
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large files
+*.zip
+*.csv
+
+# Secrets
+.env
